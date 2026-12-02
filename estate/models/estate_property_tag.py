@@ -7,3 +7,8 @@ class EstatePropertyTag(models.Model):
 
     name = fields.Char(required=True)
     property_ids = fields.Many2many("estate.property", string="Properties")
+
+    _unique_name = models.Constraint(
+        "UNIQUE(name)",
+        "A tag with this name already exists.",
+    )
