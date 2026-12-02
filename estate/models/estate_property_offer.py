@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
@@ -10,6 +12,26 @@ class EstatePropertyOffer(models.Model):
     status = fields.Selection([("accepted", "Accepted"), ("refused", "Refused")], copy=False)
     partner_id = fields.Many2one("res.partner", required=True)
     property_id = fields.Many2one("estate.property", required=True)
+    validity = fields.Integer(string="Validity (days)", default=7)
+    date_deadline = fields.Date(
+        string="Deadline",
+        compute="_compute_date_deadline",
+        inverse="_inverse_date_deadline",
+    )
+
+    def _base_date(self):
+        # create_date est un Datetime, vide tant que l'offre n'est pas enregistrée
+        self.ensure_one()
+        return self.create_date.date() if self.create_date else fields.Date.today()
+
+    @api.depends("create_date", "validity")
+    def _compute_date_deadline(self):
+        for offer in self:
+            offer.date_deadline = offer._base_date() + timedelta(days=offer.validity)
+
+    def _inverse_date_deadline(self):
+        for offer in self.filtered("date_deadline"):
+            offer.validity = (offer.date_deadline - offer._base_date()).days
 
     @api.model_create_multi
     def create(self, vals_list):
