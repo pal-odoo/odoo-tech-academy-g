@@ -70,6 +70,26 @@
         </field>
     </record>
 
+    <!-- Vue de recherche -->
+    <record id="estate_property_view_search" model="ir.ui.view">
+        <field name="name">estate.property.search</field>
+        <field name="model">estate.property</field>
+        <field name="arch" type="xml">
+            <search string="Properties">
+                <field name="name" string="Title"/>
+                <field name="postcode"/>
+                <field name="living_area" string="Living Area (sqm)"/>
+                <filter string="Available" name="available" domain="[('state', '=', 'new')]"/>
+                <filter string="Status" name="status">
+                    <field name="state"/>
+                </filter>
+                <group>
+                    <filter string="Postcode" name="groupby_postcode" context="{'group_by': 'postcode'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
     <!-- Action -->
     <record id="estate_property_action" model="ir.actions.act_window">
         <field name="name">Properties</field>
