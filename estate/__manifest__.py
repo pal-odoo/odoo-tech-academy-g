@@ -1,6 +1,6 @@
 {
     "name": "Estate",
-    "version": "20.0.1",
+    "version": "20.0.1.6",
     "description": """
         Module to deal with estate sales.
     """,
@@ -8,7 +8,9 @@
     "license": "LGPL-3",
     "category": "Real Estate/Brokerage",
     "data": [
-        # declare view, security and data files here
+        "security/ir.access.csv",
+        "views/estate_property_views.xml",
+        "views/estate_menus.xml",
     ],
     "demo": [
         # declare demo files here
