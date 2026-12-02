@@ -20,4 +20,4 @@ class EstateProperty(models.Model):
     garden_orientation = fields.Selection([("north", "North"), ("south", "South"), ("east", "East"), ("west", "West")],
         help="Orientation is meant to describe the garden.")
     active = fields.Boolean(default=True)
-    state = fields.Selection(string="Status", default="new", copy=False,[("new", "New"), ("offer_received", "Offer Received"), ("offer_accepted", "Offer Accepted"), ("sold", "Sold"), ("canceled", "Canceled")],)    
+    state = fields.Selection(string="Status", default="new", copy=False,[("new", "New"), ("offer_received", "Offer Received"), ("offer_accepted", "Offer Accepted"), ("sold", "Sold"), ("canceled", "Canceled")])    
