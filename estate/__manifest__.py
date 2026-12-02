@@ -1,6 +1,6 @@
 {
     "name": "Estate",
-    "version": "20.0.1.3",
+    "version": "20.0.1.4",
     "description": """
         Module to deal with estate sales test jcd.
     """,
@@ -11,6 +11,7 @@
         "security/ir.access.csv",
         "views/estate_property_views.xml",
         "views/estate_property_type_views.xml",
+        "views/estate_property_tag_views.xml",
         "views/estate_menus.xml",
     ],
     "demo": [
