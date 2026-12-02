@@ -1,6 +1,6 @@
 {
     "name": "Estate",
-    "version": "20.0.1",
+    "version": "20.0.1.0",
     "description": """
         Module to deal with estate sales.
     """,
