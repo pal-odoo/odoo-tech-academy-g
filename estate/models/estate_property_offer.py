@@ -33,6 +33,20 @@ class EstatePropertyOffer(models.Model):
         for offer in self.filtered("date_deadline"):
             offer.validity = (offer.date_deadline - offer._base_date()).days
 
+    def action_accept(self):
+        for offer in self:
+            offer.status = "accepted"
+            offer.property_id.write({
+                "state": "offer_accepted",
+                "selling_price": offer.price,
+                "buyer_id": offer.partner_id.id,
+            })
+        return True
+
+    def action_refuse(self):
+        self.status = "refused"
+        return True
+
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:

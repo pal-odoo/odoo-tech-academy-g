@@ -85,6 +85,16 @@ class EstateProperty(models.Model):
             self.garden_area = 0
             self.garden_orientation = False
 
+    def action_sold(self):
+        if any(prop.state == "cancelled" for prop in self):
+            raise UserError(self.env._("Cancelled properties cannot be sold."))
+        self.state = "sold"
+        return True
+
+    def action_cancel(self):
+        self.state = "cancelled"
+        return True
+
     @api.ondelete(at_uninstall=False)
     def _unlink_if_new_or_cancelled(self):
         if any(prop.state not in ("new", "cancelled") for prop in self):
