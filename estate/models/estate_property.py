@@ -53,3 +53,11 @@ class EstateProperty(models.Model):
         string="Salesman",
         default=lambda self: self.env.user,
     )
+    # Même table de liaison que estate.property.tag.property_ids (colonnes inversées)
+    tag_ids = fields.Many2many(
+        "estate.property.tag",
+        relation="estate_property_estate_property_tag_rel",
+        column1="estate_property_id",
+        column2="estate_property_tag_id",
+        string="Tags",
+    )

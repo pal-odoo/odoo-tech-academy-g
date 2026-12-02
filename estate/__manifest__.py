@@ -1,6 +1,6 @@
 {
     "name": "Estate",
-    "version": "20.0.1.4",
+    "version": "20.0.1.5",
     "description": """
         Module to deal with estate sales test jcd.
     """,
