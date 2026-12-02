@@ -1,6 +1,7 @@
 from dateutil.relativedelta import relativedelta
 
-from odoo import fields, models
+from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 
 class EstateProperty(models.Model):
@@ -62,3 +63,8 @@ class EstateProperty(models.Model):
         column2="estate_property_tag_id",
         string="Tags",
     )
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_if_new_or_cancelled(self):
+        if any(prop.state not in ("new", "cancelled") for prop in self):
+            raise UserError(self.env._("Only new and cancelled properties can be deleted."))
