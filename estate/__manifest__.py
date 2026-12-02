@@ -1,14 +1,17 @@
 {
     "name": "Estate",
-    "version": "20.0.1.0",
+    "version": "20.0.1.2",
     "description": """
-        Module to deal with estate sales.
+        Module to deal with estate sales test jcd.
     """,
     "author": "Odoo S.A.",
     "license": "LGPL-3",
     "category": "Real Estate/Brokerage",
     "data": [
-        # declare view, security and data files here
+        "security/ir.access.csv",
+        "views/estate_property_views.xml",
+        "views/estate_property_type_views.xml",
+        "views/estate_menus.xml",
     ],
     "demo": [
         # declare demo files here
